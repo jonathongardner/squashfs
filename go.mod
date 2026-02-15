@@ -1,8 +1,5 @@
-module github.com/anuvu/squashfs
+module github.com/jonathongardner/squashfs
 
-go 1.14
+go 1.20
 
-require (
-	github.com/urfave/cli/v2 v2.2.0
-	golang.org/x/sys v0.7.0
-)
+require golang.org/x/sys v0.7.0

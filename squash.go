@@ -176,7 +176,8 @@ func (f FileInfo) IsDir() bool {
 }
 
 // Sys - os.FileInfo.Sys underlying data source (can return nil)
-//       returns a syscall.Stat_t
+//
+//	returns a syscall.Stat_t
 func (f FileInfo) Sys() interface{} {
 	inode := f.File.inode
 	noImpl := uint64(999999)
@@ -235,13 +236,13 @@ func (f FileInfo) Sys() interface{} {
 	s := syscall.Stat_t{
 		Dev:     uint64(noImpl),  // ID of device containing file
 		Ino:     inoNum,          // inode number
-		Nlink:   uint64(nlinks),  // number of hard links
+		Nlink:   uint32(nlinks),  // number of hard links
 		Mode:    uint32(f.FMode), // protection
 		Uid:     uint32(uid),     // user ID of owner
 		Gid:     uint32(gid),     // group ID of owner
 		Rdev:    uint64(devNo),   // device ID (if special file)
 		Size:    f.FSize,         // total size, in bytes
-		Blksize: int64(blksize),  // blocksize for file system I/O (default squash block size is 128K)
+		Blksize: int32(blksize),  // blocksize for file system I/O (default squash block size is 128K)
 		Blocks:  f.FSize / 512,   // number of 512B blocks allocated
 		Atim:    mtime,           // time of last access
 		Mtim:    mtime,           // time of last modification
